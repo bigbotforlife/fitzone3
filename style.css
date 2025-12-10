@@ -1,0 +1,577 @@
+/*
+====================================================
+FitZone Challenge - Main Stylesheet
+Author: GitHub Copilot
+Description: Modern, responsive, and visually appealing styles for the FitZone fitness challenge website.
+====================================================
+*/
+
+:root {
+    /* Brand Colors */
+    --primary-color: #ff6b35; /* Orange */
+    --secondary-color: #004e89; /* Deep Blue */
+    --accent-color: #f7b801; /* Gold */
+    --light-bg: #f5f5f5; /* Light Gray */
+    --dark-text: #1a1a1a; /* Dark Text */
+    --border-color: #e0e0e0; /* Border Gray */
+    --success-color: #27ae60; /* Success Green */
+    --danger-color: #e74c3c; /* Error Red */
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark-text);
+    background: linear-gradient(120deg, #f5f5f5 60%, #eaf6ff 100%);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(0,0,0,0.04);
+    background: rgba(255,255,255,0.98);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* ========================= HEADER ========================= */
+.header {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.logo {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+    /* Add a subtle glow */
+    filter: drop-shadow(0 0 8px #ff6b35cc);
+}
+
+.tagline {
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.95;
+    margin-bottom: 10px;
+}
+
+/* Decorative underline for header */
+.header-content {
+    border-bottom: 2px dashed var(--accent-color);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* ========================= COUNTDOWN ========================= */
+.countdown-section {
+    background: white;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+}
+
+.countdown-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+    letter-spacing: 1px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ff8c42 100%);
+    color: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    min-width: 120px;
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    /* Add a subtle border for depth */
+    border: 2px solid var(--accent-color);
+}
+
+.countdown-item:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+    border-color: var(--secondary-color);
+}
+
+.countdown-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px #ff8c42cc;
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    opacity: 0.95;
+    font-weight: 600;
+}
+
+/* ========================= MAIN CONTENT ========================= */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================= LOG SECTION ========================= */
+.log-section {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background for log section */
+.log-section::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.log-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: inherit;
+    background: #f9f9f9;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ff8c42 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #ff8c42 0%, var(--primary-color) 100%);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ========================= LEADERBOARD SECTION ========================= */
+.leaderboard-section {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background for leaderboard */
+.leaderboard-section::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    opacity: 0.12;
+    z-index: 0;
+}
+
+.leaderboard-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.leaderboard-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid var(--border-color);
+    background: white;
+    color: var(--secondary-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: #f7b80122;
+}
+
+.filter-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(255, 107, 53, 0.12);
+}
+
+.leaderboard-table {
+    overflow-x: auto;
+    position: relative;
+    z-index: 1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: var(--secondary-color);
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+/* Add lift type badge styling */
+.lift-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent-color) 60%, #fffbe6 100%);
+    color: var(--secondary-color);
+    box-shadow: 0 2px 8px rgba(247,184,1,0.08);
+    letter-spacing: 0.5px;
+}
+
+/* Leaderboard row highlights for top 3 */
+tbody tr:nth-child(1) {
+    background-color: rgba(247, 184, 1, 0.18);
+    font-weight: 700;
+    border-left: 6px solid var(--accent-color);
+}
+tbody tr:nth-child(2) {
+    background-color: rgba(192, 192, 192, 0.13);
+    font-weight: 700;
+    border-left: 6px solid #b0b0b0;
+}
+tbody tr:nth-child(3) {
+    background-color: rgba(205, 127, 50, 0.13);
+    font-weight: 700;
+    border-left: 6px solid #cd7f32;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}
+
+.empty-state td {
+    padding: 40px 15px;
+}
+
+/* ========================= STATS SECTION ========================= */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative accent for stat cards */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+    opacity: 0.12;
+    z-index: 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 2px #ff6b35cc;
+}
+
+/* ========================= FOOTER ========================= */
+.footer {
+    background: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.footer p {
+    font-size: 0.95rem;
+}
+
+/* ========================= ANIMATIONS ========================= */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-section,
+.leaderboard-section,
+.stat-card {
+    animation: slideIn 0.6s ease-out;
+}
+
+/* Success Message */
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success-color);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease-out;
+    z-index: 1000;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2.5rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .countdown-item {
+        min-width: 100px;
+        padding: 20px 15px;
+    }
+
+    .countdown-value {
+        font-size: 2rem;
+    }
+
+    .countdown-label {
+        font-size: 0.8rem;
+    }
+
+    .log-section,
+    .leaderboard-section {
+        padding: 25px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .main-content {
+        padding: 10px 5px;
+        gap: 10px;
+    }
+    .stats-section {
+        padding: 20px 5px;
+        gap: 10px;
+    }
+    .footer {
+        padding: 15px 5px;
+    }
+}
+
+/* ========================= END OF STYLES ========================= */

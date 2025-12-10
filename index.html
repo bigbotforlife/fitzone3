@@ -1,0 +1,150 @@
+<!--
+====================================================
+FitZone Challenge - Main HTML
+Author: GitHub Copilot
+Description: Modern, responsive, and visually appealing fitness challenge website for FitZone.
+====================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Challenge - Fitness Competition</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ========================= HEADER ========================= -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">💪 FitZone Challenge</h1>
+                <p class="tagline">Lift Strong. Compete Hard. Win Big.</p>
+            </div>
+        </header>
+
+        <!-- ========================= COUNTDOWN SECTION ========================= -->
+        <section class="countdown-section" aria-label="Challenge Countdown">
+            <h2>Challenge Starts In</h2>
+            <div class="countdown" role="timer" aria-live="polite">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- ========================= LOG ACHIEVEMENT SECTION ========================= -->
+            <section class="log-section" aria-label="Log Your Achievement">
+                <h2>Log Your Achievement</h2>
+                <form id="achievementForm" class="achievement-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="participantName">Participant Name</label>
+                        <input type="text" id="participantName" placeholder="Enter your name" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="liftType">Lift Type</label>
+                        <select id="liftType" required>
+                            <option value="">Select a lift...</option>
+                            <option value="Squat">Squat</option>
+                            <option value="Deadlift">Deadlift</option>
+                            <option value="Bench Press">Bench Press</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (lbs)</label>
+                            <input type="number" id="weight" placeholder="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sets">Sets</label>
+                            <input type="number" id="sets" placeholder="0" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reps">Reps</label>
+                            <input type="number" id="reps" placeholder="0" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Log Achievement</button>
+                </form>
+            </section>
+
+            <!-- ========================= LEADERBOARD SECTION ========================= -->
+            <section class="leaderboard-section" aria-label="Live Leaderboard">
+                <h2>Live Leaderboard</h2>
+                <div class="leaderboard-filters" role="tablist" aria-label="Leaderboard Filters">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Lifts</button>
+                    <button class="filter-btn" data-filter="Squat" role="tab">Squat</button>
+                    <button class="filter-btn" data-filter="Deadlift" role="tab">Deadlift</button>
+                    <button class="filter-btn" data-filter="Bench Press" role="tab">Bench Press</button>
+                </div>
+                <div class="leaderboard-table">
+                    <table aria-describedby="Leaderboard of top lifts">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Participant</th>
+                                <th>Lift Type</th>
+                                <th>Weight (lbs)</th>
+                                <th>Sets x Reps</th>
+                                <th>Total Volume</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <tr class="empty-state"></tr>
+                                <td colspan="7">No achievements logged yet. Be the first to lift!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================= STATS OVERVIEW ========================= -->
+        <section class="stats-section" aria-label="Stats Overview">
+            <div class="stat-card">
+                <h3>Total Participants</h3>
+                <p class="stat-value" id="totalParticipants">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Lifts Logged</h3>
+                <p class="stat-value" id="totalLifts">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Weight Lifted</h3>
+                <p class="stat-value" id="totalWeight">0 lbs</p>
+            </div>
+            <div class="stat-card">
+                <h3>Highest Single Lift</h3>
+                <p class="stat-value" id="maxLift">0 lbs</p>
+            </div>
+        </section>
+
+        <!-- ========================= FOOTER ========================= -->
+        <footer class="footer">
+            <p>&copy; 2025 FitZone Challenge. Push your limits. Break your records.</p>
+        </footer>
+    </div>
+
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
